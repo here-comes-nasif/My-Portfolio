@@ -10,7 +10,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: 
   return <article ref={ref} className="project-card spotlight">
     <button className="project-card-trigger" onClick={() => onOpen(project)} aria-haspopup="dialog"><span className="sr-only">View {project.title} details</span></button>
     <div className="project-preview">
-      {image ? <img src={image} alt={`${project.title} preview`} loading="lazy" decoding="async" width="1200" height="675" /> : <ProjectArtwork />}
+      {image ? <img src={image} alt={project.artworkAlt || `${project.title} preview`} loading="lazy" decoding="async" width="1200" height="675" /> : <ProjectArtwork />}
       <div className="preview-top"><span className="glass-tag">{project.status || project.category}</span></div>
       <div className="preview-bottom">{!image && <span className="preview-caption mono">CONCEPT VISUAL</span>}<span className="project-open" aria-hidden="true"><ArrowUpRight size={24} strokeWidth={1.3} /></span></div>
     </div>

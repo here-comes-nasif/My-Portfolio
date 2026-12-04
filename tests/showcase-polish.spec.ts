@@ -88,7 +88,7 @@ test('game cards and dialogs remain colorful and link to the correct playable ga
     { title: 'RED TEAM ROCKSTARS', url: 'https://trinitrointeractive.itch.io/red-team-rockstars' },
     { title: 'THE VOTE', url: 'https://trinitrointeractive.itch.io/the-vote' },
   ]
-  await expect(page.locator('.project-card')).toHaveCount(4)
+  await expect(page.locator('.project-card')).toHaveCount(games.length + 1)
   for (const game of games) {
     const card = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: game.title, exact: true }) })
     await expect(card.locator('.project-preview > img')).toHaveCSS('filter', 'none')
@@ -136,7 +136,7 @@ test('unconfigured project media and build still have honest fallback states', a
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.route(/\/src\/data\/content\.ts(?:\?.*)?$/, async route => {
     const response = await route.fetch()
-    await route.fulfill({ response, body: `${await response.text()}\nprojects[0].poster = null; projects[0].playableUrl = null; projects[0].sourceUrl = null;\n` })
+    await route.fulfill({ response, body: `${await response.text()}\nObject.assign(projects.find(project => project.slug === 'red-team-rockstars'), { poster: null, playableUrl: null, sourceUrl: null });\n` })
   })
   await page.goto('/')
   await page.getByRole('button', { name: 'View RED TEAM ROCKSTARS details' }).click()

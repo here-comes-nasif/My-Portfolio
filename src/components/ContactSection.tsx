@@ -10,6 +10,7 @@ export function ContactSection() {
     { brand: 'gmail', label: 'Gmail', url: validEmail(site.email) ? `mailto:${site.email}` : undefined },
     { brand: 'linkedin', label: 'LinkedIn', url: safeExternalUrl(site.linkedin) },
     { brand: 'itch', label: 'itch.io', url: safeExternalUrl(site.itch) },
+    { brand: 'youtube', label: 'YouTube', url: safeExternalUrl(site.youtube) },
   ]
   return <section id="contact" className="contact-section section-shell" aria-labelledby="contact-heading">
     <h2 id="contact-heading" className="sr-only">Contact</h2>

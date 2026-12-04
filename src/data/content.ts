@@ -15,6 +15,7 @@ export interface Project {
   thumbnail: string | null
   videoSource: string | null
   poster: string | null
+  artworkAlt?: string
   playableUrl: string | null
   sourceUrl: string | null
   status: string | null
@@ -47,6 +48,7 @@ export const site = {
   facebook: 'https://www.facebook.com/tahmid.nasif.tamal.2024' as string | null,
   linkedin: 'https://www.linkedin.com/in/tahmid-nasif-tamal-34baa5446' as string | null,
   itch: 'https://trinitrointeractive.itch.io' as string | null,
+  youtube: 'https://www.youtube.com/@tahmidnasiftamal' as string | null,
   professionalLinks: [] as { label: string; url: string }[],
   canonicalUrl: 'https://here-comes-nasif.github.io/My-Portfolio/' as string | null,
 }
@@ -63,6 +65,30 @@ export const services = [
 ] as const
 
 export const projects: Project[] = [
+  {
+    id: '005',
+    slug: 'saltwind',
+    title: 'SALTWIND',
+    category: 'Third-person exploration',
+    summary: 'Explore a tropical island, dive below the reef, and build campfires on the shore',
+    description: 'Saltwind is a third-person Unreal Engine project set on Coral Reach, a tropical island with changing light and weather. Explore on land or underwater, gather materials, and choose where to set up camp.',
+    features: [
+      'Third-person traversal with swimming and diving',
+      'Six lighting phases across a 32-minute day and night cycle',
+      'Rain, gradual drying, and weather-sensitive campfires',
+      'Resource gathering, inventory, and campfire crafting',
+    ],
+    technologies: ['Unreal Engine 5.8', 'C++', 'Git LFS'],
+    platform: 'Windows · Unreal Editor',
+    role: 'Game design & Unreal development',
+    thumbnail: 'media/saltwind/cover.svg',
+    videoSource: null,
+    poster: 'media/saltwind/cover.svg',
+    artworkAlt: 'Illustrated Saltwind cover with a tropical island and a campfire on the beach',
+    playableUrl: null,
+    sourceUrl: 'https://github.com/here-comes-nasif/my_mind',
+    status: 'Unreal Engine project',
+  },
   {
     id: '004',
     slug: 'gulp-it-bro',
@@ -142,19 +168,20 @@ export function safeExternalUrl(value: string | null): string | undefined {
   if (!value) return undefined
   try {
     const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : undefined
   } catch { return undefined }
 }
 
 export function mediaUrl(value: string | null): string | undefined {
   if (!value) return undefined
-  if (safeExternalUrl(value)) return value
-  if (/^(?!\/\/)[\w./-]+(?:\?[^#]*)?$/.test(value)) {
-    return `${import.meta.env.BASE_URL}${value.replace(/^\//, '')}`
-  }
-  return undefined
+  const external = safeExternalUrl(value)
+  if (external) return external
+  if (!/^\/?(?:[\w.-]+\/)*[\w.-]+(?:\?[^#]*)?$/.test(value)) return undefined
+  const path = value.split('?', 1)[0]
+  if (path.split('/').some(segment => segment === '..' || segment === '.')) return undefined
+  return `${import.meta.env.BASE_URL}${value.replace(/^\//, '')}`
 }
 
 export function validEmail(value: string | null): value is string {
-  return !!value && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  return !!value && /^[\w.+-]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(value)
 }

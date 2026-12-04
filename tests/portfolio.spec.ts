@@ -29,14 +29,14 @@ test('ordered sections, configured projects and icon contacts, deferred game med
   await expect(projectCard(page)).toHaveCount(1)
   await expect(page.locator('.project-card')).toHaveCount(projects.length)
   await expect(page.locator('video')).toHaveCount(0)
-  await expect(page.locator('.contact-links > a')).toHaveCount(5)
+  await expect(page.locator('.contact-links > a')).toHaveCount(6)
   await expect(page.locator('.contact-links')).toHaveText('')
   await expect(page.getByRole('button', { name: /copy email/i })).toHaveCount(0)
   await projectCard(page).click()
   await expect(dialog(page)).toBeVisible()
-  await expect(dialog(page).getByRole('img', { name: `${featured.title} game screenshot` })).toBeVisible()
+  await expect(dialog(page).getByRole('img', { name: featured.artworkAlt || `${featured.title} game screenshot` })).toBeVisible()
   if (featured.playableUrl) await expect(dialog(page).getByRole('link', { name: 'PLAY PROJECT' })).toHaveAttribute('href', featured.playableUrl)
-  else await expect(page.getByRole('button', { name: 'Playable build coming soon' })).toBeDisabled()
+  else if (!featured.sourceUrl) await expect(page.getByRole('button', { name: 'Playable build coming soon' })).toBeDisabled()
   await expect(dialog(page).locator('video')).toHaveCount(0)
   if (featured.sourceUrl) await expect(dialog(page).getByRole('link', { name: 'View Source' })).toHaveAttribute('href', featured.sourceUrl)
   else await expect(dialog(page).getByRole('link', { name: 'View Source' })).toHaveCount(0)
@@ -238,6 +238,7 @@ test('icon contacts use the supplied accounts, keyboard labels and safe external
     ['Gmail', 'mailto:tahmidnasiftamal@gmail.com'],
     ['LinkedIn', 'https://www.linkedin.com/in/tahmid-nasif-tamal-34baa5446'],
     ['itch.io', 'https://trinitrointeractive.itch.io/'],
+    ['YouTube', 'https://www.youtube.com/@tahmidnasiftamal'],
   ]
   await expect(page.locator('.contact-links')).toHaveText('')
   await page.getByRole('link', { name: 'GitHub', exact: true }).focus()

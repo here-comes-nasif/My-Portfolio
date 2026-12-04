@@ -8,6 +8,7 @@ import { ProjectSection } from './components/ProjectSection'
 import { ContactSection } from './components/ContactSection'
 import { ServicesSection } from './components/ServicesSection'
 import { PixelCursorTrail } from './components/PixelCursorTrail'
+import { ChibiGamer } from './components/ChibiGamer'
 import { safeExternalUrl, sections, site } from './data/content'
 import type { Project, SectionId } from './data/content'
 
@@ -85,6 +86,7 @@ export default function App() {
     <Navbar active={active} />
     <PixelCursorTrail disabled={!!selected} />
     <main id="main"><Hero /><ProjectSection onOpen={setSelected} /><AboutSection /><ServicesSection /><ContactSection /></main>
+    <ChibiGamer />
     {selected && <Suspense fallback={<div className="modal-loading" role="status">Opening project…</div>}><ProjectModal project={selected} onClose={() => setSelected(null)} /></Suspense>}
   </div>
 }
