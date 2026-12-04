@@ -1,7 +1,7 @@
 # Production deployment
 
-- Website: <https://tnt-a11y.github.io/My-Portfolio/>
-- Source: <https://github.com/tnt-a11y/My-Portfolio>
+- Website: <https://here-comes-nasif.github.io/My-Portfolio/>
+- Source: <https://github.com/here-comes-nasif/My-Portfolio>
 - Production branch: `main`
 - Workflow: `.github/workflows/pages.yml`
 - Build command: `pnpm build`

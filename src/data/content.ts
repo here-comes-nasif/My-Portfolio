@@ -43,12 +43,12 @@ export const site = {
     { src: 'media/tahmid-night-portrait.webp', alt: 'Tahmid Nasif Tamal wearing glasses beneath trees at night', width: 480, height: 480 },
   ],
   email: 'tahmidnasiftamal@gmail.com' as string | null,
-  github: 'https://github.com/tnt-a11y' as string | null,
+  github: 'https://github.com/here-comes-nasif' as string | null,
   facebook: 'https://www.facebook.com/tahmid.nasif.tamal.2024' as string | null,
   linkedin: 'https://www.linkedin.com/in/tahmid-nasif-tamal-34baa5446' as string | null,
   itch: 'https://trinitrointeractive.itch.io' as string | null,
   professionalLinks: [] as { label: string; url: string }[],
-  canonicalUrl: 'https://tnt-a11y.github.io/My-Portfolio/' as string | null,
+  canonicalUrl: 'https://here-comes-nasif.github.io/My-Portfolio/' as string | null,
 }
 
 export const services = [

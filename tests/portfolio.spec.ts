@@ -233,7 +233,7 @@ test('icon contacts use the supplied accounts, keyboard labels and safe external
   })
   await page.goto('/')
   const accounts = [
-    ['GitHub', 'https://github.com/tnt-a11y'],
+    ['GitHub', 'https://github.com/here-comes-nasif'],
     ['Facebook', 'https://www.facebook.com/tahmid.nasif.tamal.2024'],
     ['Gmail', 'mailto:tahmidnasiftamal@gmail.com'],
     ['LinkedIn', 'https://www.linkedin.com/in/tahmid-nasif-tamal-34baa5446'],

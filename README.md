@@ -122,9 +122,9 @@ The suite starts Vite automatically unless a server is already listening. It che
 
 ## Deploy
 
-Production website: **https://tnt-a11y.github.io/My-Portfolio/**
+Production website: **https://here-comes-nasif.github.io/My-Portfolio/**
 
-Source repository: **https://github.com/tnt-a11y/My-Portfolio**
+Source repository: **https://github.com/here-comes-nasif/My-Portfolio**
 
 GitHub Pages publishes the Vite production build automatically whenever changes reach `main`. The workflow builds with the repository subpath so photos, fonts, game links, and other assets resolve correctly. See [deployment instructions](docs/deployment.md) for details.
 
