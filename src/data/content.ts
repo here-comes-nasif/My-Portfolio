@@ -16,6 +16,7 @@ export interface Project {
   videoSource: string | null
   poster: string | null
   artworkAlt?: string
+  showcaseOnly?: boolean
   playableUrl: string | null
   sourceUrl: string | null
   status: string | null
@@ -65,6 +66,29 @@ export const services = [
 ] as const
 
 export const projects: Project[] = [
+  {
+    id: '006',
+    slug: 'my-mars',
+    title: 'MY MARS',
+    category: 'Planetary exploration / Simulation',
+    summary: 'Descend from Mars orbit and follow the crews working at three surface outposts',
+    description: 'From orbit, pick a landing site on Mars. At Jezero Research, follow Scout as it drills a core, drives it across the worksite, and unloads it. At Ares Base and Helios Array, watch astronauts move between jobs and practice low-gravity jumps.',
+    features: [
+      'A mapped Mars globe with selectable landing sites',
+      'Animated crews and six-wheel rovers built from low-poly Blender models',
+      'An actor-follow camera, adjustable simulation speed, and a personal mission log',
+    ],
+    technologies: ['Three.js', 'JavaScript', 'Blender', 'WebGL 2'],
+    platform: 'Local browser · Desktop & touch',
+    role: 'Simulation design & browser development',
+    thumbnail: 'media/my-mars/orbit.webp',
+    videoSource: null,
+    poster: 'media/my-mars/surface.webp',
+    showcaseOnly: true,
+    playableUrl: null,
+    sourceUrl: null,
+    status: 'Local prototype',
+  },
   {
     id: '005',
     slug: 'saltwind',

@@ -95,7 +95,8 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
       <div className="modal-cta">
         {playable && <a href={playable} target="_blank" rel="noopener noreferrer" className="button button--primary">PLAY PROJECT<ArrowUpRight size={18} /></a>}
         {sourceCode && <a href={sourceCode} target="_blank" rel="noopener noreferrer" className={playable ? 'text-link source-link' : 'button button--primary'}><Code2 size={16} />View Source<ArrowUpRight size={14} /></a>}
-        {!playable && !sourceCode && <button className="button disabled-build" disabled>Playable build coming soon<Play size={15} /></button>}
+        {project.showcaseOnly && poster && <a href={poster} target="_blank" rel="noopener noreferrer" className="button button--primary">View full screenshot<ArrowUpRight size={18} /></a>}
+        {!playable && !sourceCode && !project.showcaseOnly && <button className="button disabled-build" disabled>Playable build coming soon<Play size={15} /></button>}
       </div></div>
     </div>
   </dialog>, document.body)

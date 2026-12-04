@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { projects } from '../src/data/content'
 
 test('portrait has a prominent responsive size and the real game uses lightweight media', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -88,7 +89,7 @@ test('game cards and dialogs remain colorful and link to the correct playable ga
     { title: 'RED TEAM ROCKSTARS', url: 'https://trinitrointeractive.itch.io/red-team-rockstars' },
     { title: 'THE VOTE', url: 'https://trinitrointeractive.itch.io/the-vote' },
   ]
-  await expect(page.locator('.project-card')).toHaveCount(games.length + 1)
+  await expect(page.locator('.project-card')).toHaveCount(projects.length)
   for (const game of games) {
     const card = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: game.title, exact: true }) })
     await expect(card.locator('.project-preview > img')).toHaveCSS('filter', 'none')

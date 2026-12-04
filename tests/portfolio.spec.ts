@@ -36,6 +36,10 @@ test('ordered sections, configured projects and icon contacts, deferred game med
   await expect(dialog(page)).toBeVisible()
   await expect(dialog(page).getByRole('img', { name: featured.artworkAlt || `${featured.title} game screenshot` })).toBeVisible()
   if (featured.playableUrl) await expect(dialog(page).getByRole('link', { name: 'PLAY PROJECT' })).toHaveAttribute('href', featured.playableUrl)
+  else if (featured.showcaseOnly) {
+    await expect(dialog(page).getByRole('link', { name: 'View full screenshot' })).toHaveAttribute('href', `/${featured.poster}`)
+    await expect(dialog(page).getByRole('button', { name: 'Playable build coming soon' })).toHaveCount(0)
+  }
   else if (!featured.sourceUrl) await expect(page.getByRole('button', { name: 'Playable build coming soon' })).toBeDisabled()
   await expect(dialog(page).locator('video')).toHaveCount(0)
   if (featured.sourceUrl) await expect(dialog(page).getByRole('link', { name: 'View Source' })).toHaveAttribute('href', featured.sourceUrl)
