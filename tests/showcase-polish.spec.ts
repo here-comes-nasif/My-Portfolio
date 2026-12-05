@@ -84,6 +84,8 @@ test('game cards and dialogs remain colorful and link to the correct playable ga
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const games = [
+    { title: 'MY MARS', url: 'https://trinitrointeractive.itch.io/my-mars' },
+    { title: 'SALTWIND', url: 'https://trinitrointeractive.itch.io/saltwind', source: 'https://github.com/here-comes-nasif/my_mind' },
     { title: 'GULP IT BRO!', url: 'https://trinitrointeractive.itch.io/gulp-it-bro' },
     { title: 'MAZE FUNKER', url: 'https://trinitrointeractive.itch.io/maze-funker' },
     { title: 'RED TEAM ROCKSTARS', url: 'https://trinitrointeractive.itch.io/red-team-rockstars' },
@@ -97,7 +99,9 @@ test('game cards and dialogs remain colorful and link to the correct playable ga
     const dialog = page.getByRole('dialog', { name: game.title })
     await expect(dialog.getByRole('link', { name: 'PLAY PROJECT' })).toHaveAttribute('href', game.url)
     await expect(dialog.locator('.modal-still img')).toHaveCSS('filter', 'none')
-    await expect(dialog.getByRole('link', { name: 'View Source' })).toHaveCount(0)
+    const source = dialog.getByRole('link', { name: 'View Source' })
+    if (game.source) await expect(source).toHaveAttribute('href', game.source)
+    else await expect(source).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
     await expect(card.getByRole('button')).toBeFocused()
